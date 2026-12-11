@@ -3,6 +3,8 @@
 一个零依赖、可离线运行的校园事务智能问答网站。帮助大一新生快速查询选课、宿舍、食堂、图书馆、奖助学金、请假、校园卡等事务的办理方法。
 
 > 本项目为《人工智能导论》课程设计作品。开发全过程借助 AI 工具辅助完成，详见 [`docs/dev-log.md`](docs/dev-log.md) 与 [`docs/prompts.md`](docs/prompts.md)。
+>
+> **GitHub 仓库**：<https://github.com/dal-123/campus-qa-assistant>
 
 ## 功能特性
 
