@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园小智 · 新生事务智能问答助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">智</div>
+        <div class="brand-text">
+          <h1>校园小智</h1>
+          <span>面向大一新生的校园事务智能问答助手</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="mode-switch" id="modeSwitch">
+          <button class="mode-btn active" data-mode="local">本地知识库</button>
+          <button class="mode-btn" data-mode="api">大模型 API</button>
+        </div>
+        <button class="icon-btn" id="settingsBtn" title="设置" aria-label="设置">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19.14 12.94a7.5 7.5 0 0 0 .05-.94 7.5 7.5 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.6 7.6 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.6 7.6 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96a7.6 7.6 0 0 0 1.63.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7.6 7.6 0 0 0 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.04-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 左侧栏 -->
+      <aside class="sidebar">
+        <div class="side-section">
+          <h2 class="side-title">问题分类</h2>
+          <div class="category-list" id="categoryList"></div>
+        </div>
+        <div class="side-section">
+          <h2 class="side-title">热门问题</h2>
+          <div class="hot-list" id="hotList"></div>
+        </div>
+        <div class="side-foot">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">本地知识库 · 已就绪</span>
+        </div>
+      </aside>
+
+      <!-- 主聊天区 -->
+      <main class="chat">
+        <div class="chat-messages" id="chatMessages">
+          <div class="welcome" id="welcome">
+            <div class="welcome-icon">智</div>
+            <h2>你好，新同学！👋</h2>
+            <p>我是校园小智，专门帮大一新生解答校园事务问题。<br>选课、宿舍、食堂、图书馆、奖助学金……有疑问直接问我吧。</p>
+            <div class="welcome-tips" id="welcomeTips"></div>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="composer-inner">
+            <textarea id="questionInput" rows="1" placeholder="输入你的问题，例如：选课什么时候开始？" aria-label="问题输入"></textarea>
+            <button class="send-btn" id="sendBtn" aria-label="发送">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3.4 20.4 17.2 12 3.4 3.6 3.4 9.2l9 2.8-9 2.8v5.6ZM21 3H3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H3V5h18v14Z" opacity="0"/><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
+          <p class="composer-hint">按 Enter 发送，Shift + Enter 换行 · 回答仅供参考，具体以学校官方通知为准</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal-mask" id="settingsModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>API 设置</h2>
+        <button class="close-btn" id="closeSettings" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">切换到「大模型 API」模式后，在此填写兼容 OpenAI 格式的服务（如 DeepSeek）。密钥仅保存在你本地浏览器中，不会上传到任何第三方服务器。</p>
+        <label>API 地址
+          <input type="text" id="apiBase" value="https://api.deepseek.com/v1/chat/completions" placeholder="https://api.deepseek.com/v1/chat/completions">
+        </label>
+        <label>API Key
+          <input type="password" id="apiKey" placeholder="sk-...">
+        </label>
+        <label>模型名称
+          <input type="text" id="apiModel" value="deepseek-chat" placeholder="deepseek-chat">
+        </label>
+        <label class="checkline">
+          <input type="checkbox" id="sendContext" checked>
+          <span>附带校园知识库内容作为回答依据</span>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" id="cancelSettings">取消</button>
+        <button class="btn-primary" id="saveSettings">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
